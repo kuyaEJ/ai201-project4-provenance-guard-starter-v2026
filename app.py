@@ -199,17 +199,38 @@ def submit():
     what should this do when `text` is missing, empty, or enormous? A crash on
     a malformed input is one of the most common real failures there is.
     """
-    payload = request.get_json(silent=True) or {}
 
-    # TODO: delete this and build the route.
+    payload = request.get_json(silent=True) or {}
+    text = payload.get("text", "empty text")
+    creator_id = payload.get("creator_id", "unknown")
+    # Step 3 - one real signal that we first tested from the terminal
+    import detector
+    model_score = detector.model_signal(text=text)
+
+    # Step 2 - JSON goes in: pull text and creator_id out of the body
+    if not isinstance(text, str) or not text.strip():
+        return jsonify({"error": "bad_request", "message": "Send JSON with a non-empty \"text\"."}), 400
+
+    # Step 4 - log the decision. The content_id is what /appeal needs later.
+    content_id = f"c_{uuid.uuid4().hex[:12]}"
+    audit.log_decision(
+        content_id=content_id,
+        creator_id=creator_id,
+        model_score=model_score,
+        status="decided",
+    )
+
+    # Step 1 - the route answers. Hardcoded without any logic yet.
     return jsonify({
-        "error": "not_implemented",
-        "message": "POST /submit isn't built yet — see the TODO in app.py.",
-        "you_sent": {
-            "text_length": len(payload.get("text", "")),
-            "creator_id": payload.get("creator_id"),
-        },
-    }), 501
+        "confidence": model_score,
+        "content_id": "hardcoded",
+        "creator_id": creator_id,
+        "guess": "",
+        "label": "not built yet",
+        "model_score": model_score,
+        "style_score": None,
+        "text_length": len(payload.get("text", "Couldn't get length")),
+    }), 200
 
 
 @app.post("/appeal")
@@ -257,6 +278,23 @@ def get_log():
     limit = request.args.get("limit", type=int)
     entries = audit.read_entries(limit=limit)
     return jsonify({"count": len(entries), "entries": entries})
+
+# TODO: README shows request and response it returns
+# Stretch Feature for content endpoint
+@app.get('/content/<string:id>')
+@app.get('/content', strict_slashes = False)
+def content(id=None):
+    if id is None: return {
+        "error": "No id provided, please add a 'content_id' to get status/info for.", 
+        "example": "curl -X GET \n 'https://127.0.0.1:5000/content/add_the_content_id_here' "
+    }
+    entries = audit.entries_for(id)
+    # Remove audits that are appeals for the status
+    filtered_data = [x for x in entries if x.get('status') != 'under_review']
+    return {
+        "content_id": id,
+        "status": filtered_data[0].get('status')
+    }
 
 
 def main():
