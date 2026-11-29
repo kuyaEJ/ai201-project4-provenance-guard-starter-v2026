@@ -281,7 +281,7 @@ def get_log():
 
 # TODO: README shows request and response it returns
 # Stretch Feature for content endpoint
-@app.get('/content/<string:id>')
+@app.get('/content/<id>')
 @app.get('/content', strict_slashes = False)
 def content(id=None):
     if id is None: return {
