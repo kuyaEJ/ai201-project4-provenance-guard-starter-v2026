@@ -216,6 +216,7 @@ def submit():
     audit.log_decision(
         content_id=content_id,
         creator_id=creator_id,
+        guess="not built yet",
         model_score=model_score,
         status="decided",
     )
@@ -223,7 +224,7 @@ def submit():
     # Step 1 - the route answers. Hardcoded without any logic yet.
     return jsonify({
         "confidence": model_score,
-        "content_id": "hardcoded",
+        "content_id": content_id,
         "creator_id": creator_id,
         "guess": "",
         "label": "not built yet",
@@ -288,13 +289,18 @@ def content(id=None):
         "error": "No id provided, please add a 'content_id' to get status/info for.", 
         "example": "curl -X GET \n 'https://127.0.0.1:5000/content/add_the_content_id_here' "
     }
+    
     entries = audit.entries_for(id)
+
     # Remove audits that are appeals for the status
     filtered_data = [x for x in entries if x.get('status') != 'under_review']
-    return {
+
+    return jsonify({
         "content_id": id,
-        "status": filtered_data[0].get('status')
-    }
+        "status": filtered_data[0].get('status'),
+        "content": filtered_data[0].get('text'),
+        "data": filtered_data[0],
+    }), 200
 
 
 def main():

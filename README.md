@@ -38,8 +38,19 @@
 
 <!-- The path a submission takes, from arriving to the label a reader sees.
      Six or seven steps — this is the trace you wrote in Milestone 1. -->
+The application goes through these 6 steps when you curl the POST `/submit` request with json data in a certain format.
 
+1. **app.py (/submit route):** Receives the incoming POST request and JSON payload, logs the request, extracts the submitted text, and adds request handling and JSON response formatting.
 
+2. **detector.py (model_signal):** Evaluates the text with the detection model and adds a 0–1 probability score (model_score) indicating how likely the text is AI-generated (scores closer to 1 are AI-generated while 0 is human-written).
+
+3. **stylometry.py (style_signal):** Analyzes the text length spread, unique-to-total word ratio, and punctuation density—and adds them into a combined stylistic score (style_score).
+
+4. **scoring.py (combine_signals):** Reconciles model_score and style_score when the signals agree or diverge, adding a single combined score for the submission.
+
+5. **scoring.py (score_to_label):** Maps the combined score to a final classification (AI, not AI, or unsure), adding the human-readable label (in score_to_label).
+
+6. **app.py (/submit response):** Returns the final label and result payload in JSON so the reader or client can see the outcome.
 
 ---
 
@@ -54,6 +65,19 @@
 
 **GET** `/content/<id>` endpoint
 
+```curl -X GET -s -i "http://127.0.0.1:5000/content/c_acd6ee8d80d8"```
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.13
+Date: Sun, 29 Nov 2026 10:25:04 GMT
+Content-Type: application/json
+Content-Length: 60
+Connection: close
+
+{
+  "content_id": "c_acd6ee8d80d8",
+  "status": "decided"
+}
+
 ## Signals and Scoring
 
 <!-- For each signal: what property it measures, why that might differ between
@@ -62,30 +86,43 @@
      The blind spot is not optional. If you can't name it you don't understand
      the signal yet — and unit 8's attack set is built out of blind spots. -->
 
+
 ### Signal one — the model signal
+`detector.py::model_signal`
 
-**What it measures:**
+**What it measures:** Signal one uses `perplexity`, which measures whether the provided text sounds similar to what AI creates. `Perplexity` values land between 10 and 200, however the value shifts based on input topic and the number of sentences the text has. The `perplexity` value is used to calculate the `model_score`. The `model_score` ranges from 0.0 (human) to 1.0 (AI). A higher `model_score` means the text is more likely to be AI.
 
-**Why that might differ between human and AI writing:**
+**Why that might differ between human and AI writing:** Predicting text with `perplexity` is an effective method for estimating whether text is AI due to how common it is for language models to have similar writing, tone, and vocabulary with each other. On the other hand, human text is difficult to predict because of varying vocabulary and writing influenced by personal background and life experiences.
 
-**What it can't see:**
+**What it can't see:** While the model is effective in measuring whether the vocabulary and words have similarity with AI generated work, it cannot distinguish whether users with similar writing tone, described as robotic, are human or machine. Writers with English as a second language may sound similar to AI because of monotonous, formal tones and short sentences. The `model_score` can determine whether it sounds similar to a AI model but cannot determine whether the writer is actually AI.
 
 ### Signal two — the style signal
+`stylometry.py::style_signal`
 
-**What it measures:**
+**What it measures:** This `style_signal` signal reads the input and measures the text without actually understanding it. It measures the following three factors:
 
-**Why that might differ between human and AI writing:**
+- the length of each sentence
+- repeating words
+- frequency of punctuation
 
-**What it can't see:**
+These variables are interpreted and combined into an assigned a numeric `style_score` value from 0 to 1, where values closer to 0 indicates human work and values closer to 1 indicate AI generated work.
+
+**Why that might differ between human and AI writing:** Compared to AI writing, human writing generally contains more variety in sentence structure and length. This lack of uniformity may be interpreted as a marker of individuality and authenticity. On the contrary, AI writing often uses symmetrical sentence structures throughout its output and a smaller range of words, as well as a lack of personal vocabulary or unique personality.
+
+**What it can't see:** The signal cannot define the meaning of the text meaning it can flag AI text as human. Users can intentionally add grammatical errors and other changes to make AI generated text appear authentically human. The signal will mistake the text as human since it only measures 3 factors of writing, which are mentioned in a previous section. 
 
 ### The combining rule
 
 <!-- Write the rule in words, then give the numbers. What happens when the two
      signals disagree? -->
 
-**The rule:**
+**The rule:** When the two model signals disagree on whether the writing is AI generated or human-made a formula scoped range and formula calculates the score and label that will be given. Both of the scores have equal impact and importance to the final label whether the text is human, uncertain, or AI-generated. 
 
-**The numbers:**
+**The numbers:** The `config.py` values for `WEIGHT_MODEL_SIGNAL` and `WEIGHT_STYLE_SIGNAL` should be 0.5 for both the model and style signal. Additionally, the threshold numbers for score_to_label are 0.3 to 0.7 for uncertain to encourage greater accuracy and leniency human-written work as human-written work is easier to get a lower score for if the text content is simple and basic versus using complex structure and vocabulary which leads towards an AI-generated score and label.  Below are the numbers in a readable list.
+
+- Human: 0.0 - 0.3
+- Uncertain: 0.3 - 0.7
+- AI: 0.7 - 1.0
 
 **Where it lives:** `scoring.py::combine_signals`
 
@@ -93,7 +130,7 @@
      somewhere else, say where. -->
 
 **A case where my two signals split, and what my rule does with it:**
-
+Model signal says a text is AI with 0.9 score and style signal says it is human written with a 0.1 score. The conclusion is that it is uncertain since the scores cancel each other out. (0.9 x 0.5) = 0.45 + 0.05 = 0.5. This value indicates that the model is uncertain. If the scores were closer to the middle e.g., 0.9 and 0.3 then the result would be (0.3 + 0.15) = 0.6 which is still uncertain but leans towards being AI. So the scores impact where the score leans.
 
 
 ---
@@ -133,13 +170,51 @@
      diagnostics. -->
 
 ```bash
-$ curl -X POST http://127.0.0.1:5000/submit \
-  -H "Content-Type: application/json" \
-  -d '{"text": "...", "creator_id": "..."}'
+$ curl -X POST -s -i "http://127.0.0.1:5000/submit" -H "Content-Type: application/json" -d '{"text":"Let'\''s be clear, the answer is right in front of you and once you see it you cant unsee it. Honestly, don'\''t focus on the minor details, you'\''ll miss the bigger picture."}'
 ```
 
 ```json
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.13
+Date: Sun, 29 Nov 2026 21:44:15 GMT
+Content-Type: application/json
+Content-Length: 199
+Connection: close
 
+{
+  "confidence": 0.746,
+  "content_id": "c_4b5b50688c34",
+  "creator_id": "unknown",
+  "guess": "",
+  "label": "not built yet",
+  "model_score": 0.746,
+  "style_score": null,
+  "text_length": 166
+}
+(.venv) EJ@MacBookPro AI201-Unit7-Project % curl -X GET -s -i "http://127.0.0.1:5000/log?limit=1" 
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.13
+Date: Sun, 29 Nov 2026 21:44:59 GMT
+Content-Type: application/json
+Content-Length: 330
+Connection: close
+
+{
+  "count": 1,
+  "entries": [
+    {
+      "combined_score": null,
+      "content_id": "c_4b5b50688c34",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": null,
+      "model_score": 0.746,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T21:44:15+00:00"
+    }
+  ]
+}
 ```
 
 **An appeal**
