@@ -43,6 +43,17 @@
 
 ---
 
+## Stretch Features
+
+- [ ] A third signal
+  - A third signal alongside the two required, with a written note on how the three are weighted against each other.
+- [x] A GET `/content/<id>` endpoint
+  - An endpoint that returns one item's current status. The README shows a request and the response it returns.
+- [ ] A verified-human path
+  - A writer earns a credential through an extra step, and it shows on their work. The README describes the step and shows the credential appearing on an item.
+
+**GET** `/content/<id>` endpoint
+
 ## Signals and Scoring
 
 <!-- For each signal: what property it measures, why that might differ between
