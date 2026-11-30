@@ -207,7 +207,8 @@ def submit():
     import detector, stylometry, scoring
     model_score = detector.model_signal(text=text)
     style_score = stylometry.style_signal(text=text)
-    combined_score = scoring.combine_signals(text=text)
+    combined_score = scoring.combine_signals(model_score=model_score, style_score=style_score)
+    label = scoring.score_to_label(combined_score)
 
     # Step 2 - JSON goes in: pull text and creator_id out of the body
     if not isinstance(text, str) or not text.strip():
@@ -222,6 +223,7 @@ def submit():
         model_score=model_score,
         style_score=style_score,
         combined_score=combined_score,
+        label=label,
         status="decided",
     )
 
@@ -231,9 +233,10 @@ def submit():
         "content_id": content_id,
         "creator_id": creator_id,
         "guess": "",
-        "label": "not built yet",
+        "label": label,
         "model_score": model_score,
         "style_score": style_score,
+        "combined_score": combined_score,
         "text_length": len(payload.get("text", "Couldn't get length")),
     }), 200
 
@@ -259,13 +262,19 @@ def appeal():
     wrong accusation and nothing at all.
     """
     payload = request.get_json(silent=True) or {}
-
-    # TODO: delete this and build the route.
+    text = payload.get('text')
+    content_id = payload.get('content_id')
+    creator_id = payload.get('creator_id', "unknown")
+    audit.log_appeal(
+        content_id=content_id, 
+        creator_id=creator_id, 
+        reasoning=text
+    )
     return jsonify({
-        "error": "not_implemented",
-        "message": "POST /appeal isn't built yet — see the TODO in app.py.",
-        "you_sent": payload,
-    }), 501
+        "creator_id": creator_id,
+        "content_id": content_id,
+        "reasoning": text,
+    }), 200
 
 
 # ── Already works ─────────────────────────────────────────────────────────────

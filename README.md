@@ -52,6 +52,8 @@ The application goes through these 6 steps when you curl the POST `/submit` requ
 
 6. **app.py (/submit response):** Returns the final label and result payload in JSON so the reader or client can see the outcome.
 
+> Sidenote: My results in this project for scoring are mostly going to have uncertain labels since the scope is so large but hopefully in the future I can refine it so that the scoring is better and can more accurately guess with higher certainty if a text is AI or not AI.
+
 ---
 
 ## Stretch Features
@@ -118,7 +120,7 @@ These variables are interpreted and combined into an assigned a numeric `style_s
 
 **The rule:** When the two model signals disagree on whether the writing is AI generated or human-made a formula scoped range and formula calculates the score and label that will be given. Both of the scores have equal impact and importance to the final label whether the text is human, uncertain, or AI-generated. 
 
-**The numbers:** The weighted `config.py` values for `WEIGHT_MODEL_SIGNAL` and `WEIGHT_STYLE_SIGNAL` is 0.5. Additionally, the threshold numbers for score_to_label have the uncertain range from 0.3 to 0.7 with 0.5 as the midpoint threshhold. This was chosen to encourage greater accuracy and leniency since human-written work is easier to get a lower score for if the text content is simple and basic versus using complex structure and vocabulary which leads towards an AI-generated score and label. Below are the numbers in a readable list.
+**The numbers:** The weighted `config.py` values for `WEIGHT_MODEL_SIGNAL` and `WEIGHT_STYLE_SIGNAL` is 0.5. Additionally, the threshold numbers for score_to_label have the uncertain range from `HUMAN_THRESHOLD` 0.3 to `AI_THRESHOLD` 0.7 with 0.5 as the midpoint threshhold. This was chosen to encourage greater accuracy and leniency since human-written work is easier to get a lower score for if the text content is simple and basic versus using complex structure and vocabulary which leads towards an AI-generated score and label. Below are the numbers in a readable list.
 
 - Human: 0.0 - 0.3
 - Uncertain: 0.3 - 0.7
@@ -144,9 +146,9 @@ Model signal says a text is AI with 0.9 score and style signal says it is human 
 
 | Label | Score range | The exact text a reader sees |
 |---|---|---|
-| high-confidence human | 0.0 - 0.3 |  |
-| unsure | 0.3 - 0.7 |  |
-| high-confidence AI | 0.7 - 0. |  |
+| high-confidence human | 0.0 - 0.3 | We think that this text was most likely written by a person. |
+| unsure | 0.3 - 0.7 | We think that it is unclear whether this text is written by AI or a person. |
+| high-confidence AI | 0.7 - 0. | We think this text was most likely written by AI-generation. |
 
 **Why I worded the "unsure" one this way:**
 <!-- It's the hardest of the three. It has to admit uncertainty without
@@ -175,31 +177,6 @@ $ curl -X POST -s -i "http://127.0.0.1:5000/submit" -H "Content-Type: applicatio
 ```
 
 ```json
-HTTP/1.1 200 OK
-Server: Werkzeug/3.1.9 Python/3.12.13
-Date: Sun, 29 Nov 2026 21:44:15 GMT
-Content-Type: application/json
-Content-Length: 199
-Connection: close
-
-{
-  "confidence": 0.746,
-  "content_id": "c_4b5b50688c34",
-  "creator_id": "unknown",
-  "guess": "",
-  "label": "not built yet",
-  "model_score": 0.746,
-  "style_score": null,
-  "text_length": 166
-}
-(.venv) EJ@MacBookPro AI201-Unit7-Project % curl -X GET -s -i "http://127.0.0.1:5000/log?limit=1" 
-HTTP/1.1 200 OK
-Server: Werkzeug/3.1.9 Python/3.12.13
-Date: Sun, 29 Nov 2026 21:44:59 GMT
-Content-Type: application/json
-Content-Length: 330
-Connection: close
-
 {
   "count": 1,
   "entries": [
@@ -221,13 +198,23 @@ Connection: close
 **An appeal**
 
 ```bash
-$ curl -X POST http://127.0.0.1:5000/appeal \
-  -H "Content-Type: application/json" \
-  -d '{"content_id": "...", "reasoning": "..."}'
+$ curl -X GET -s -i "http://127.0.0.1:5000/log?limit=1" 
 ```
 
 ```json
-
+{
+  "count": 1,
+  "entries": [
+    {
+      "content_id": "c_a3cec2351f49",
+      "creator_id": "unknown",
+      "event": "appeal",
+      "reasoning": "I don't think it is AI",
+      "status": "under_review",
+      "timestamp": "2026-11-30T00:27:31+00:00"
+    }
+  ]
+}
 ```
 
 **What the log shows afterwards**
@@ -237,7 +224,44 @@ $ curl "http://127.0.0.1:5000/log?limit=3"
 ```
 
 ```json
-
+{
+  "count": 3,
+  "entries": [
+    {
+      "combined_score": 0.6199669708140187,
+      "content_id": "c_5469f3d9bd97",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": null,
+      "model_score": 0.7616,
+      "status": "decided",
+      "style_score": 0.47833394162803733,
+      "timestamp": "2026-11-30T00:20:26+00:00"
+    },
+    {
+      "combined_score": 0.6199669708140187,
+      "content_id": "c_a3cec2351f49",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.7616,
+      "status": "decided",
+      "style_score": 0.47833394162803733,
+      "timestamp": "2026-11-30T00:21:24+00:00"
+    },
+    {
+      "content_id": "c_a3cec2351f49",
+      "creator_id": "unknown",
+      "event": "appeal",
+      "reasoning": "I don't think it is AI",
+      "status": "under_review",
+      "timestamp": "2026-11-30T00:27:31+00:00"
+    }
+  ]
+}
 ```
 
 ---
@@ -246,15 +270,15 @@ $ curl "http://127.0.0.1:5000/log?limit=3"
 
 **Moment 1**
 
-- *What I asked for:*
-- *What came back:*
-- *What I changed:*
+- *What I asked for:*I asked AI to criticize my criteria.
+- *What came back:*It told me what needed to be tightened and how certain criteria were not specific such as criteria 2's endpoint guards needing to ensure the text size is correct.
+- *What I changed:*I added extra information about what the guard was needed for such as a short, long, and empty text.
 
 **Moment 2**
 
-- *What I asked for:*
-- *What came back:*
-- *What I changed:*
+- *What I asked for:*I asked AI to help me understand what the 3 stylometry functions needed and the formulas.
+- *What came back:*It informed me how I was missing a guard for when the text was empty in the sentence spread function, how to calculate ratio of unique words, and understand how to combine the three outputs together.
+- *What I changed:* I added a guard for the text inputs that had only a single sentence. The model made a good suggestion that my weights of 0.3 for the three functions weren't calibrated well. It showed more prioritization to sentence lengths and vocabulary rather than punctuation which I believed would help especially for text with a shorter number of sentences since I was testing with less than 200 characters.
 
 <!-- ═══════════════════════ UNIT 8 — THE TEST ═══════════════════════ -->
 
