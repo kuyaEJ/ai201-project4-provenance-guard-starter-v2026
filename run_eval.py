@@ -115,19 +115,38 @@ def main():
             results = []
             for i, body in enumerate(bodies_for(scenario), 1):
                 preview = describe(body)
+                is_appeal = "content_id" in body or "reasoning" in body
+                endpoint = f"{args.url}/appeal" if is_appeal else f"{args.url}/submit"
+
                 try:
-                    response = requests.post(f"{args.url}/submit", json=body,
-                                             timeout=args.timeout)
+                    response = requests.post(endpoint, json=body, timeout=args.timeout)
                     payload = response.json() if response.content else {}
-                    results.append({
-                        "status": response.status_code,
-                        "guess": payload.get("guess"),
-                        "confidence": payload.get("confidence"),
-                        "model_score": payload.get("model_score"),
-                        "style_score": payload.get("style_score"),
-                        "label": payload.get("label"),
-                        "sent": preview,
-                    })
+                    if is_appeal:
+                        import audit
+                        item = audit.entries_for(payload.get("content_id"))
+                        filtered_data = [x for x in item if x.get('status') != 'under_review']
+
+                        results.append({
+                            "status": response.status_code,
+                            "label": filtered_data[0].get("label"),
+                            "content_id": payload.get("content_id"),
+                            "creator_id": payload.get("creator_id"),
+                            "reasoning": payload.get("reasoning") or payload.get("text"),
+                            "combined_score": filtered_data[0].get('combined_score'),
+                            "model_score": filtered_data[0].get('model_score'),
+                            "style_score": filtered_data[0].get('style_score'),
+                            "sent": preview,
+                        })
+                    elif not is_appeal:
+                        results.append({
+                            "status": response.status_code,
+                            "guess": payload.get("guess"),
+                            "confidence": payload.get("confidence"),
+                            "model_score": payload.get("model_score"),
+                            "style_score": payload.get("style_score"),
+                            "label": payload.get("label"),
+                            "sent": preview,
+                        })
                 except Exception as exc:  # noqa: BLE001
                     results.append({"status": None, "error": f"{type(exc).__name__}: {exc}",
                                     "sent": preview})

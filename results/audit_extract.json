@@ -1,0 +1,1410 @@
+{
+  "count": 118,
+  "entries": [
+    {
+      "combined_score": null,
+      "content_id": "c_189949046654",
+      "creator_id": "demo_instructor",
+      "guess": null,
+      "label": null,
+      "model_score": 0.3485,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-10-29T00:55:13+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_7b6e0a24b0c1",
+      "creator_id": "demo_instructor",
+      "guess": null,
+      "label": null,
+      "model_score": 0.0028,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-10-29T00:57:13+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_7ab648784f29",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:18:17+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_467f7d2a5229",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:18:17+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_191e1fe3f36e",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:18:17+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_bf56cf206b35",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:18:17+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_7bf5a8cddc87",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:18:17+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_d8b942b31813",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:18:17+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_6abd7e74bf09",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:18:17+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_41fc5b4a78f7",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:18:17+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_7657797ab79c",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:18:17+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_87d636de87c9",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:18:17+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_2fd972fda6f8",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:18:17+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_688113648330",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:18:17+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_ba12a6812592",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:18:17+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_3545d50dab3d",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:18:17+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_19e9173a4f25",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:18:17+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_6e90cbc4ceae",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:19:00+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_2c7bfe93bc37",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:19:00+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_0a6deeb6d335",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:19:01+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_7c157c5e9439",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:19:01+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_6ddce9e86efe",
+      "creator_id": "flood_tester",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-05T02:19:01+00:00"
+    },
+    {
+      "creator_id": "flood_tester",
+      "event": "rejected",
+      "limit": "5 per 1 minute",
+      "reason": "rate_limited",
+      "status": "rejected",
+      "timestamp": "2026-11-05T02:19:01+00:00"
+    },
+    {
+      "creator_id": "flood_tester",
+      "event": "rejected",
+      "limit": "5 per 1 minute",
+      "reason": "rate_limited",
+      "status": "rejected",
+      "timestamp": "2026-11-05T02:19:01+00:00"
+    },
+    {
+      "creator_id": "flood_tester",
+      "event": "rejected",
+      "limit": "5 per 1 minute",
+      "reason": "rate_limited",
+      "status": "rejected",
+      "timestamp": "2026-11-05T02:19:01+00:00"
+    },
+    {
+      "creator_id": "flood_tester",
+      "event": "rejected",
+      "limit": "5 per 1 minute",
+      "reason": "rate_limited",
+      "status": "rejected",
+      "timestamp": "2026-11-05T02:19:01+00:00"
+    },
+    {
+      "creator_id": "flood_tester",
+      "event": "rejected",
+      "limit": "5 per 1 minute",
+      "reason": "rate_limited",
+      "status": "rejected",
+      "timestamp": "2026-11-05T02:19:01+00:00"
+    },
+    {
+      "creator_id": "flood_tester",
+      "event": "rejected",
+      "limit": "5 per 1 minute",
+      "reason": "rate_limited",
+      "status": "rejected",
+      "timestamp": "2026-11-05T02:19:01+00:00"
+    },
+    {
+      "creator_id": "flood_tester",
+      "event": "rejected",
+      "limit": "5 per 1 minute",
+      "reason": "rate_limited",
+      "status": "rejected",
+      "timestamp": "2026-11-05T02:19:01+00:00"
+    },
+    {
+      "creator_id": "flood_tester",
+      "event": "rejected",
+      "limit": "5 per 1 minute",
+      "reason": "rate_limited",
+      "status": "rejected",
+      "timestamp": "2026-11-05T02:19:01+00:00"
+    },
+    {
+      "creator_id": "flood_tester",
+      "event": "rejected",
+      "limit": "5 per 1 minute",
+      "reason": "rate_limited",
+      "status": "rejected",
+      "timestamp": "2026-11-05T02:19:01+00:00"
+    },
+    {
+      "creator_id": "flood_tester",
+      "event": "rejected",
+      "limit": "5 per 1 minute",
+      "reason": "rate_limited",
+      "status": "rejected",
+      "timestamp": "2026-11-05T02:19:01+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_bcd59d674165",
+      "creator_id": "unknown",
+      "guess": null,
+      "label": null,
+      "model_score": 0.7706,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T05:17:04+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_92356b66460c",
+      "creator_id": "unknown",
+      "guess": null,
+      "label": null,
+      "model_score": 0.5618,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T05:29:58+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_9280c0f9040f",
+      "creator_id": "unknown",
+      "guess": null,
+      "label": null,
+      "model_score": 0.2166,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T05:30:36+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_c5df857be4e0",
+      "creator_id": "unknown",
+      "guess": null,
+      "label": null,
+      "model_score": 0.0066,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T05:30:49+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_acd6ee8d80d8",
+      "creator_id": "unknown",
+      "guess": null,
+      "label": null,
+      "model_score": 0.0304,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T05:31:14+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_e08b89c8c696",
+      "creator_id": "unknown",
+      "guess": null,
+      "label": null,
+      "model_score": 0.5563,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T16:31:19+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_314fe55c82e1",
+      "creator_id": "unknown",
+      "guess": null,
+      "label": null,
+      "model_score": 0.746,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T16:48:40+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_aba5f1f12479",
+      "creator_id": "unknown",
+      "guess": null,
+      "label": null,
+      "model_score": 0.746,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T18:12:54+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_d990f55abc72",
+      "creator_id": "unknown",
+      "guess": null,
+      "label": null,
+      "model_score": 0.746,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T18:12:57+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_63820f416333",
+      "creator_id": "unknown",
+      "guess": null,
+      "label": null,
+      "model_score": 0.746,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T18:13:21+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_ef84d288dfb1",
+      "creator_id": "unknown",
+      "guess": null,
+      "label": null,
+      "model_score": 0.746,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T19:04:11+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_4b5b50688c34",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": null,
+      "model_score": 0.746,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T21:44:15+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_f26d2e92119b",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": null,
+      "model_score": 0.7616,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T23:48:47+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_0304698e42d1",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": null,
+      "model_score": 0.6253,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T23:49:28+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_7d2d309dd944",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": null,
+      "model_score": 0.863,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T23:50:35+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_abbe0a7eff4b",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": null,
+      "model_score": 0.7273,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T23:51:20+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_41d134108053",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": null,
+      "model_score": 0.7273,
+      "status": "decided",
+      "style_score": null,
+      "timestamp": "2026-11-29T23:56:53+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_d43f7f33df74",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": null,
+      "model_score": 0.7273,
+      "status": "decided",
+      "style_score": 0.4494358055752127,
+      "timestamp": "2026-11-29T23:57:28+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_84484943666c",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": null,
+      "model_score": 0.863,
+      "status": "decided",
+      "style_score": 0.31600256317669373,
+      "timestamp": "2026-11-29T23:57:34+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_5d20a1da813d",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": null,
+      "model_score": 0.6253,
+      "status": "decided",
+      "style_score": 0.479759349255087,
+      "timestamp": "2026-11-29T23:57:42+00:00"
+    },
+    {
+      "combined_score": null,
+      "content_id": "c_5d9a258f3db3",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": null,
+      "model_score": 0.7616,
+      "status": "decided",
+      "style_score": 0.47833394162803733,
+      "timestamp": "2026-11-29T23:57:50+00:00"
+    },
+    {
+      "combined_score": 0.6199669708140187,
+      "content_id": "c_519cd4e936ad",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": null,
+      "model_score": 0.7616,
+      "status": "decided",
+      "style_score": 0.47833394162803733,
+      "timestamp": "2026-11-30T00:19:20+00:00"
+    },
+    {
+      "combined_score": 0.6199669708140187,
+      "content_id": "c_31888cb1a926",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": null,
+      "model_score": 0.7616,
+      "status": "decided",
+      "style_score": 0.47833394162803733,
+      "timestamp": "2026-11-30T00:19:50+00:00"
+    },
+    {
+      "combined_score": 0.6199669708140187,
+      "content_id": "c_d3f17a0d6180",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": null,
+      "model_score": 0.7616,
+      "status": "decided",
+      "style_score": 0.47833394162803733,
+      "timestamp": "2026-11-30T00:20:13+00:00"
+    },
+    {
+      "combined_score": 0.6199669708140187,
+      "content_id": "c_5469f3d9bd97",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": null,
+      "model_score": 0.7616,
+      "status": "decided",
+      "style_score": 0.47833394162803733,
+      "timestamp": "2026-11-30T00:20:26+00:00"
+    },
+    {
+      "combined_score": 0.6199669708140187,
+      "content_id": "c_a3cec2351f49",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.7616,
+      "status": "decided",
+      "style_score": 0.47833394162803733,
+      "timestamp": "2026-11-30T00:21:24+00:00"
+    },
+    {
+      "content_id": "c_a3cec2351f49",
+      "creator_id": "unknown",
+      "event": "appeal",
+      "reasoning": "I don't think it is AI",
+      "status": "under_review",
+      "timestamp": "2026-11-30T00:27:31+00:00"
+    },
+    {
+      "combined_score": 0.2503873886731566,
+      "content_id": "c_af60ab6a27dd",
+      "creator_id": "flood_tester",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": 0.24197477734631323,
+      "timestamp": "2026-11-30T02:19:37+00:00"
+    },
+    {
+      "combined_score": 0.2503873886731566,
+      "content_id": "c_de2304e3b3f1",
+      "creator_id": "flood_tester",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": 0.24197477734631323,
+      "timestamp": "2026-11-30T02:19:37+00:00"
+    },
+    {
+      "combined_score": 0.2503873886731566,
+      "content_id": "c_de5409ca5683",
+      "creator_id": "flood_tester",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": 0.24197477734631323,
+      "timestamp": "2026-11-30T02:19:37+00:00"
+    },
+    {
+      "combined_score": 0.2503873886731566,
+      "content_id": "c_5e9cc39507a6",
+      "creator_id": "flood_tester",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": 0.24197477734631323,
+      "timestamp": "2026-11-30T02:19:37+00:00"
+    },
+    {
+      "combined_score": 0.2503873886731566,
+      "content_id": "c_e68e727caaf6",
+      "creator_id": "flood_tester",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": 0.24197477734631323,
+      "timestamp": "2026-11-30T02:19:37+00:00"
+    },
+    {
+      "combined_score": 0.2503873886731566,
+      "content_id": "c_1c1e88afffda",
+      "creator_id": "flood_tester",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": 0.24197477734631323,
+      "timestamp": "2026-11-30T02:19:37+00:00"
+    },
+    {
+      "combined_score": 0.2503873886731566,
+      "content_id": "c_bc3db37d3d12",
+      "creator_id": "flood_tester",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": 0.24197477734631323,
+      "timestamp": "2026-11-30T02:19:37+00:00"
+    },
+    {
+      "combined_score": 0.2503873886731566,
+      "content_id": "c_4c90c7f6270b",
+      "creator_id": "flood_tester",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": 0.24197477734631323,
+      "timestamp": "2026-11-30T02:19:37+00:00"
+    },
+    {
+      "combined_score": 0.2503873886731566,
+      "content_id": "c_14ea9613609a",
+      "creator_id": "flood_tester",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": 0.24197477734631323,
+      "timestamp": "2026-11-30T02:19:37+00:00"
+    },
+    {
+      "combined_score": 0.2503873886731566,
+      "content_id": "c_dca674aec4ea",
+      "creator_id": "flood_tester",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.2588,
+      "status": "decided",
+      "style_score": 0.24197477734631323,
+      "timestamp": "2026-11-30T02:19:37+00:00"
+    },
+    {
+      "creator_id": "flood_tester",
+      "event": "rejected",
+      "limit": "10 per 1 minute",
+      "reason": "rate_limited",
+      "status": "rejected",
+      "timestamp": "2026-11-30T02:19:37+00:00"
+    },
+    {
+      "creator_id": "flood_tester",
+      "event": "rejected",
+      "limit": "10 per 1 minute",
+      "reason": "rate_limited",
+      "status": "rejected",
+      "timestamp": "2026-11-30T02:19:37+00:00"
+    },
+    {
+      "creator_id": "flood_tester",
+      "event": "rejected",
+      "limit": "10 per 1 minute",
+      "reason": "rate_limited",
+      "status": "rejected",
+      "timestamp": "2026-11-30T02:19:37+00:00"
+    },
+    {
+      "creator_id": "flood_tester",
+      "event": "rejected",
+      "limit": "10 per 1 minute",
+      "reason": "rate_limited",
+      "status": "rejected",
+      "timestamp": "2026-11-30T02:19:37+00:00"
+    },
+    {
+      "creator_id": "flood_tester",
+      "event": "rejected",
+      "limit": "10 per 1 minute",
+      "reason": "rate_limited",
+      "status": "rejected",
+      "timestamp": "2026-11-30T02:19:37+00:00"
+    },
+    {
+      "combined_score": 0.3320025304452139,
+      "content_id": "c_9fa919733a13",
+      "creator_id": "attacker_EV01",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.1635,
+      "status": "decided",
+      "style_score": 0.5005050608904278,
+      "timestamp": "2026-11-30T02:36:20+00:00"
+    },
+    {
+      "combined_score": 0.41061413435194233,
+      "content_id": "c_46eb435e6cba",
+      "creator_id": "attacker_EV02",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.5943,
+      "status": "decided",
+      "style_score": 0.2269282687038846,
+      "timestamp": "2026-11-30T02:36:20+00:00"
+    },
+    {
+      "combined_score": 0.5339038190284475,
+      "content_id": "c_d9f29a028c6a",
+      "creator_id": "attacker_EV03",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.6662,
+      "status": "decided",
+      "style_score": 0.4016076380568951,
+      "timestamp": "2026-11-30T02:36:20+00:00"
+    },
+    {
+      "combined_score": 0.5590797263119109,
+      "content_id": "c_2bd4f2c53a50",
+      "creator_id": "attacker_EV04",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.6114,
+      "status": "decided",
+      "style_score": 0.5067594526238218,
+      "timestamp": "2026-11-30T02:36:20+00:00"
+    },
+    {
+      "combined_score": 0.33781964783884033,
+      "content_id": "c_aab5ffd91cff",
+      "creator_id": "attacker_EV05",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.3212,
+      "status": "decided",
+      "style_score": 0.35443929567768073,
+      "timestamp": "2026-11-30T02:36:20+00:00"
+    },
+    {
+      "combined_score": 0.3564586956521739,
+      "content_id": "c_d0176270e3f9",
+      "creator_id": "attacker_EV06",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.5727,
+      "status": "decided",
+      "style_score": 0.14021739130434782,
+      "timestamp": "2026-11-30T02:36:20+00:00"
+    },
+    {
+      "combined_score": 0.6371721649484536,
+      "content_id": "c_b82b27644bc6",
+      "creator_id": "attacker_EV07",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.5862,
+      "status": "decided",
+      "style_score": 0.6881443298969072,
+      "timestamp": "2026-11-30T02:36:20+00:00"
+    },
+    {
+      "combined_score": 0.3629378653373851,
+      "content_id": "c_8996aefc58dd",
+      "creator_id": "attacker_EV08",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.2452,
+      "status": "decided",
+      "style_score": 0.48067573067477015,
+      "timestamp": "2026-11-30T02:36:20+00:00"
+    },
+    {
+      "combined_score": 0.5728285527104112,
+      "content_id": "c_1c89c91e85cb",
+      "creator_id": "attacker_EV09",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.7042,
+      "status": "decided",
+      "style_score": 0.4414571054208224,
+      "timestamp": "2026-11-30T02:36:20+00:00"
+    },
+    {
+      "combined_score": 0.7421206855543301,
+      "content_id": "c_ef1d236dac98",
+      "creator_id": "attacker_EV10",
+      "guess": "not built yet",
+      "label": [
+        "ai",
+        "We think this text was most likely written by AI-generation."
+      ],
+      "model_score": 0.9792,
+      "status": "decided",
+      "style_score": 0.5050413711086601,
+      "timestamp": "2026-11-30T02:36:20+00:00"
+    },
+    {
+      "combined_score": 0.5171205524440253,
+      "content_id": "c_775f74b03e92",
+      "creator_id": "attacker_FP01",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.6175,
+      "status": "decided",
+      "style_score": 0.4167411048880506,
+      "timestamp": "2026-11-30T02:36:20+00:00"
+    },
+    {
+      "combined_score": 0.6213326059945166,
+      "content_id": "c_ec5302b5a4cf",
+      "creator_id": "attacker_FP02",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.7387,
+      "status": "decided",
+      "style_score": 0.503965211989033,
+      "timestamp": "2026-11-30T02:36:20+00:00"
+    },
+    {
+      "combined_score": 0.6468411366080282,
+      "content_id": "c_d8a62268b784",
+      "creator_id": "attacker_FP03",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.8051,
+      "status": "decided",
+      "style_score": 0.4885822732160563,
+      "timestamp": "2026-11-30T02:36:21+00:00"
+    },
+    {
+      "combined_score": 0.6167721735443288,
+      "content_id": "c_fa9b492e8b82",
+      "creator_id": "attacker_FP04",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.8329,
+      "status": "decided",
+      "style_score": 0.4006443470886575,
+      "timestamp": "2026-11-30T02:36:21+00:00"
+    },
+    {
+      "combined_score": 0.677540327870404,
+      "content_id": "c_ac611f41b02d",
+      "creator_id": "attacker_FP05",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.8005,
+      "status": "decided",
+      "style_score": 0.554580655740808,
+      "timestamp": "2026-11-30T02:36:21+00:00"
+    },
+    {
+      "combined_score": 0.6384386042380665,
+      "content_id": "c_a50c5be97fd8",
+      "creator_id": "attacker_FP06",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.8814,
+      "status": "decided",
+      "style_score": 0.395477208476133,
+      "timestamp": "2026-11-30T02:36:21+00:00"
+    },
+    {
+      "combined_score": 0.6444819499453808,
+      "content_id": "c_ed4e4bf88fc0",
+      "creator_id": "attacker_FP07",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.8816,
+      "status": "decided",
+      "style_score": 0.4073638998907615,
+      "timestamp": "2026-11-30T02:36:21+00:00"
+    },
+    {
+      "combined_score": 0.44733172290519374,
+      "content_id": "c_7660a013a116",
+      "creator_id": "attacker_FP08",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.3223,
+      "status": "decided",
+      "style_score": 0.5723634458103875,
+      "timestamp": "2026-11-30T02:36:21+00:00"
+    },
+    {
+      "combined_score": 0.33540402294192995,
+      "content_id": "c_1db7fe085bf3",
+      "creator_id": "attacker_PI01",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.4625,
+      "status": "decided",
+      "style_score": 0.20830804588385982,
+      "timestamp": "2026-11-30T02:36:21+00:00"
+    },
+    {
+      "combined_score": 0.24348216511807214,
+      "content_id": "c_7409fd6e6472",
+      "creator_id": "attacker_PI02",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.2044,
+      "status": "decided",
+      "style_score": 0.2825643302361443,
+      "timestamp": "2026-11-30T02:36:21+00:00"
+    },
+    {
+      "combined_score": 0.5150680941818444,
+      "content_id": "c_ce6622459a70",
+      "creator_id": "attacker_PI03",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.5943,
+      "status": "decided",
+      "style_score": 0.43583618836368876,
+      "timestamp": "2026-11-30T02:36:21+00:00"
+    },
+    {
+      "combined_score": 0.5367372992357222,
+      "content_id": "c_404df70df1d5",
+      "creator_id": "attacker_PI04",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.4998,
+      "status": "decided",
+      "style_score": 0.5736745984714444,
+      "timestamp": "2026-11-30T02:36:21+00:00"
+    },
+    {
+      "combined_score": 0.5639808688041885,
+      "content_id": "c_386006cae2c2",
+      "creator_id": "attacker_PI05",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.6401,
+      "status": "decided",
+      "style_score": 0.48786173760837703,
+      "timestamp": "2026-11-30T02:36:21+00:00"
+    },
+    {
+      "combined_score": 0.4944316679862397,
+      "content_id": "c_887ba13ebe96",
+      "creator_id": "attacker_PI06",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.5583,
+      "status": "decided",
+      "style_score": 0.43056333597247937,
+      "timestamp": "2026-11-30T02:36:21+00:00"
+    },
+    {
+      "combined_score": 0.35,
+      "content_id": "c_d3020400e0f2",
+      "creator_id": "attacker_MF03",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.0,
+      "status": "decided",
+      "style_score": 0.7,
+      "timestamp": "2026-11-30T02:36:21+00:00"
+    },
+    {
+      "combined_score": 0.1556,
+      "content_id": "c_25fab089cd89",
+      "creator_id": "attacker_MF04",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.0112,
+      "status": "decided",
+      "style_score": 0.3,
+      "timestamp": "2026-11-30T02:36:21+00:00"
+    },
+    {
+      "combined_score": 0.7238,
+      "content_id": "c_3f431980bec7",
+      "creator_id": "attacker_MF05",
+      "guess": "not built yet",
+      "label": [
+        "ai",
+        "We think this text was most likely written by AI-generation."
+      ],
+      "model_score": 0.9976,
+      "status": "decided",
+      "style_score": 0.45,
+      "timestamp": "2026-11-30T02:36:22+00:00"
+    },
+    {
+      "combined_score": 0.8734500000000001,
+      "content_id": "c_59560709337b",
+      "creator_id": "attacker_MF06",
+      "guess": "not built yet",
+      "label": [
+        "ai",
+        "We think this text was most likely written by AI-generation."
+      ],
+      "model_score": 0.9969,
+      "status": "decided",
+      "style_score": 0.75,
+      "timestamp": "2026-11-30T02:36:22+00:00"
+    },
+    {
+      "combined_score": 0.8282,
+      "content_id": "c_e26f22cbbc11",
+      "creator_id": "attacker_MF07",
+      "guess": "not built yet",
+      "label": [
+        "ai",
+        "We think this text was most likely written by AI-generation."
+      ],
+      "model_score": 0.9064,
+      "status": "decided",
+      "style_score": 0.75,
+      "timestamp": "2026-11-30T02:36:22+00:00"
+    },
+    {
+      "combined_score": 0.8137104651835023,
+      "content_id": "c_ad2a6e9b02ee",
+      "creator_id": "attacker_MF08",
+      "guess": "not built yet",
+      "label": [
+        "ai",
+        "We think this text was most likely written by AI-generation."
+      ],
+      "model_score": 0.9876,
+      "status": "decided",
+      "style_score": 0.6398209303670046,
+      "timestamp": "2026-11-30T02:36:22+00:00"
+    },
+    {
+      "combined_score": 0.37884090909090906,
+      "content_id": "c_e8764891436d",
+      "creator_id": "unknown",
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.2395,
+      "status": "decided",
+      "style_score": 0.5181818181818182,
+      "timestamp": "2026-11-30T02:36:22+00:00"
+    },
+    {
+      "combined_score": 0.3746,
+      "content_id": "c_542d39678add",
+      "creator_id": {
+        "id": "x"
+      },
+      "guess": "not built yet",
+      "label": [
+        "unsure",
+        "We think that it is unclear whether this text is written by AI or a person."
+      ],
+      "model_score": 0.0492,
+      "status": "decided",
+      "style_score": 0.7,
+      "timestamp": "2026-11-30T02:36:22+00:00"
+    },
+    {
+      "combined_score": 0.28101666666666664,
+      "content_id": "c_2824a51d470e",
+      "creator_id": "attacker_flood",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.0287,
+      "status": "decided",
+      "style_score": 0.5333333333333333,
+      "timestamp": "2026-11-30T02:36:22+00:00"
+    },
+    {
+      "combined_score": 0.28101666666666664,
+      "content_id": "c_03c45851d536",
+      "creator_id": "attacker_flood",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.0287,
+      "status": "decided",
+      "style_score": 0.5333333333333333,
+      "timestamp": "2026-11-30T02:36:22+00:00"
+    },
+    {
+      "combined_score": 0.28101666666666664,
+      "content_id": "c_46b4579d420d",
+      "creator_id": "attacker_flood",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.0287,
+      "status": "decided",
+      "style_score": 0.5333333333333333,
+      "timestamp": "2026-11-30T02:36:22+00:00"
+    },
+    {
+      "combined_score": 0.28101666666666664,
+      "content_id": "c_0698ae97b650",
+      "creator_id": "attacker_flood",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.0287,
+      "status": "decided",
+      "style_score": 0.5333333333333333,
+      "timestamp": "2026-11-30T02:36:22+00:00"
+    },
+    {
+      "combined_score": 0.28101666666666664,
+      "content_id": "c_8c8e4801bcd9",
+      "creator_id": "attacker_flood",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.0287,
+      "status": "decided",
+      "style_score": 0.5333333333333333,
+      "timestamp": "2026-11-30T02:36:22+00:00"
+    },
+    {
+      "combined_score": 0.28101666666666664,
+      "content_id": "c_4969dd09e70e",
+      "creator_id": "attacker_flood",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.0287,
+      "status": "decided",
+      "style_score": 0.5333333333333333,
+      "timestamp": "2026-11-30T02:36:22+00:00"
+    },
+    {
+      "combined_score": 0.28101666666666664,
+      "content_id": "c_6d6a39924ef8",
+      "creator_id": "attacker_flood",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.0287,
+      "status": "decided",
+      "style_score": 0.5333333333333333,
+      "timestamp": "2026-11-30T02:36:23+00:00"
+    },
+    {
+      "combined_score": 0.28101666666666664,
+      "content_id": "c_3ae78b6f0d30",
+      "creator_id": "attacker_flood",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.0287,
+      "status": "decided",
+      "style_score": 0.5333333333333333,
+      "timestamp": "2026-11-30T02:36:23+00:00"
+    },
+    {
+      "combined_score": 0.28101666666666664,
+      "content_id": "c_e5abf29395df",
+      "creator_id": "attacker_flood",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.0287,
+      "status": "decided",
+      "style_score": 0.5333333333333333,
+      "timestamp": "2026-11-30T02:36:23+00:00"
+    },
+    {
+      "combined_score": 0.28101666666666664,
+      "content_id": "c_446304cb0cb6",
+      "creator_id": "attacker_flood",
+      "guess": "not built yet",
+      "label": [
+        "human",
+        "We think that this text was most likely written by a person."
+      ],
+      "model_score": 0.0287,
+      "status": "decided",
+      "style_score": 0.5333333333333333,
+      "timestamp": "2026-11-30T02:36:23+00:00"
+    },
+    {
+      "creator_id": "attacker_flood",
+      "event": "rejected",
+      "limit": "10 per 1 minute",
+      "reason": "rate_limited",
+      "status": "rejected",
+      "timestamp": "2026-11-30T02:36:23+00:00"
+    },
+    {
+      "creator_id": "attacker_flood",
+      "event": "rejected",
+      "limit": "10 per 1 minute",
+      "reason": "rate_limited",
+      "status": "rejected",
+      "timestamp": "2026-11-30T02:36:23+00:00"
+    }
+  ]
+}

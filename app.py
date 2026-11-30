@@ -262,7 +262,7 @@ def appeal():
     wrong accusation and nothing at all.
     """
     payload = request.get_json(silent=True) or {}
-    text = payload.get('text')
+    text = payload.get('text') or payload.get('reasoning')
     content_id = payload.get('content_id')
     creator_id = payload.get('creator_id', "unknown")
     audit.log_appeal(

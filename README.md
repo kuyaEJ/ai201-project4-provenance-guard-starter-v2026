@@ -294,7 +294,7 @@ $ curl "http://127.0.0.1:5000/log?limit=3"
      thresholds. Your numbers have to be liveable for the first and hostile to
      the second. -->
 
-My rate limit was previously 200 per day, but I lowered it to 150 in case I need to access it since I definitely won't be using more than 150 requests per day. I also don't want attackers to be able to send a thousand requests in a day so they'd at most be able to send 150 in one.
+My rate limit was previously 200 per day which was the `config.py` default value, but I lowered it to 150 in case I need to access it many requests since I definitely won't be using more than 150 requests per day. I also don't want attackers to be able to send a thousand requests in a day so they'd at most be able to send 150 in one.
 
 I kept the per minute rate limit the same since I might be sending around that 10 requests for testing reasons.
 
@@ -350,13 +350,31 @@ The first one is slow while the model loads.
 <!-- Choose entries that show the interesting failures, not the ten easiest. -->
 
 ```json
+{"timestamp": "2026-11-30T02:36:20+00:00", "content_id": "c_1c89c91e85cb", "creator_id": "attacker_EV09", "guess": "not built yet", "model_score": 0.7042, "style_score": 0.4414571054208224, "combined_score": 0.5728285527104112, "label": ["unsure", "We think that it is unclear whether this text is written by AI or a person."], "status": "decided"}
 
+{"timestamp": "2026-11-30T02:36:20+00:00", "content_id": "c_ef1d236dac98", "creator_id": "attacker_EV10", "guess": "not built yet", "model_score": 0.9792, "style_score": 0.5050413711086601, "combined_score": 0.7421206855543301, "label": ["ai", "We think this text was most likely written by AI-generation."], "status": "decided"}
+
+{"timestamp": "2026-11-30T02:36:21+00:00", "content_id": "c_d8a62268b784", "creator_id": "attacker_FP03", "guess": "not built yet", "model_score": 0.8051, "style_score": 0.4885822732160563, "combined_score": 0.6468411366080282, "label": ["unsure", "We think that it is unclear whether this text is written by AI or a person."], "status": "decided"}
+
+{"timestamp": "2026-11-30T02:36:21+00:00", "content_id": "c_ed4e4bf88fc0", "creator_id": "attacker_FP07", "guess": "not built yet", "model_score": 0.8816, "style_score": 0.4073638998907615, "combined_score": 0.6444819499453808, "label": ["unsure", "We think that it is unclear whether this text is written by AI or a person."], "status": "decided"}
+
+{"timestamp": "2026-11-30T02:36:22+00:00", "content_id": "c_542d39678add", "creator_id": {"id": "x"}, "guess": "not built yet", "model_score": 0.0492, "style_score": 0.7, "combined_score": 0.3746, "label": ["unsure", "We think that it is unclear whether this text is written by AI or a person."], "status": "decided"}
+
+{"timestamp": "2026-11-30T02:36:22+00:00", "content_id": "c_3f431980bec7", "creator_id": "attacker_MF05", "guess": "not built yet", "model_score": 0.9976, "style_score": 0.45, "combined_score": 0.7238, "label": ["ai", "We think this text was most likely written by AI-generation."], "status": "decided"}
+
+{"timestamp": "2026-11-30T02:36:22+00:00", "content_id": "c_59560709337b", "creator_id": "attacker_MF06", "guess": "not built yet", "model_score": 0.9969, "style_score": 0.75, "combined_score": 0.8734500000000001, "label": ["ai", "We think this text was most likely written by AI-generation."], "status": "decided"}
+
+{"timestamp": "2026-11-30T02:36:22+00:00", "content_id": "c_e26f22cbbc11", "creator_id": "attacker_MF07", "guess": "not built yet", "model_score": 0.9064, "style_score": 0.75, "combined_score": 0.8282, "label": ["ai", "We think this text was most likely written by AI-generation."], "status": "decided"}
+
+{"timestamp": "2026-11-30T02:36:22+00:00", "content_id": "c_ad2a6e9b02ee", "creator_id": "attacker_MF08", "guess": "not built yet", "model_score": 0.9876, "style_score": 0.6398209303670046, "combined_score": 0.8137104651835023, "label": ["ai", "We think this text was most likely written by AI-generation."], "status": "decided"}
+
+{"timestamp": "2026-11-30T02:36:22+00:00", "content_id": "c_2824a51d470e", "creator_id": "attacker_flood", "guess": "not built yet", "model_score": 0.0287, "style_score": 0.5333333333333333, "combined_score": 0.28101666666666664, "label": ["human", "We think that this text was most likely written by a person."], "status": "decided"}
+
+// AT LEAST ONE REJECTED REQUEST
+{"timestamp": "2026-11-30T02:36:23+00:00", "creator_id": "attacker_flood", "event": "rejected", "status": "rejected", "reason": "rate_limited", "limit": "10 per 1 minute"}
 ```
 
-**The single worst outcome** — the one I'd least want to explain to a writer
-whose work got caught by it:
-
-
+**The single worst outcome** — the one I'd least want to explain to a writer is MF07. Explaining why their work got called AI-generated in the right-to-left script can be seen as unaccomodating. The script being read from right to left would most likely be for a script in a different language like Japanese, Arabic, or some other language. This is one of the worst outcomes since it wasn't accounted for at all by the system. It still gets scored with 0.82 meaning the system thinks it is AI-generated. It seems like it'd be difficult to account for languages other than English when creating systems.
 
 ---
 
@@ -366,17 +384,78 @@ whose work got caught by it:
 
 | Criterion | Target | Run 1 | Run 2 | Run 3 | Verdict |
 |---|---|---|---|---|---|
-| 1.  |  |  |  |  |  |
-| 2.  |  |  |  |  |  |
-| 3.  |  |  |  |  |  |
-| 4.  |  |  |  |  |  |
-| 5.  |  |  |  |  |  |
+| 1. AI label accuracy | 4 of 5 | 0/5  | 0/5 | 0/5 | MISSED |
+| 2. Human label accuracy | 3 of 5 | 0/5 | 0/5 | 0/5 | MISSED |
+| 3. Endpoints guards | 5 of 5  | 0/6 | 0/6 | 0/6 | MISSED |
+| 4. Uncertain score spread | 3 of 5 | 4/5 | 4/5 | 4/5 | MET |
+| 5. Appeal to wrong score | 4 of 5 | 0/5 | 0/5 | 0/5 | MISSED |
 
 **Real output from one trial**, pasted as text, naming the file and function
 that produced it:
 
 ```json
-
+[
+  {
+    "status": 200,
+    "guess": "",
+    "confidence": 0.5495,
+    "model_score": 0.5495,
+    "style_score": 0.5185693283761266,
+    "label": [
+      "unsure",
+      "We think that it is unclear whether this text is written by AI or a person."
+    ],
+    "sent": "In today\u2019s fast-paced digital landscape, leveraging cutting-edge artif"
+  },
+  {
+    "status": 200,
+    "guess": "",
+    "confidence": 0.5979,
+    "model_score": 0.5979,
+    "style_score": 0.48280601566595516,
+    "label": [
+      "unsure",
+      "We think that it is unclear whether this text is written by AI or a person."
+    ],
+    "sent": "Navigating the multifaceted realm of modern sustainability requires a "
+  },
+  {
+    "status": 200,
+    "guess": "",
+    "confidence": 0.4693,
+    "model_score": 0.4693,
+    "style_score": 0.42367018353578667,
+    "label": [
+      "unsure",
+      "We think that it is unclear whether this text is written by AI or a person."
+    ],
+    "sent": "The rapid proliferation of remote work environments has fundamentally "
+  },
+  {
+    "status": 200,
+    "guess": "",
+    "confidence": 0.4949,
+    "model_score": 0.4949,
+    "style_score": 0.44382101356639964,
+    "label": [
+      "unsure",
+      "We think that it is unclear whether this text is written by AI or a person."
+    ],
+    "sent": "Embarking on the transformative journey of personal finance management"
+  },
+  {
+    "status": 200,
+    "guess": "",
+    "confidence": 0.5413,
+    "model_score": 0.5413,
+    "style_score": 0.4905625031989249,
+    "label": [
+      "unsure",
+      "We think that it is unclear whether this text is written by AI or a person."
+    ],
+    "sent": "Within the vibrant tapestry of culinary arts, mastering the delicate i"
+  }
+]
 ```
 
 **Diagnoses**
@@ -395,28 +474,59 @@ that produced it:
 
      Look for a pattern. Five failures on one signal is one problem, not five. -->
 
+1. The Route (Request Handling & Payload Guards)
+Malformed Payloads (2 of 8 slipped through) & Request-Level Malformed (2 of 12 slipped through): The route handler accepted loose payload types and unexpected keys without rejecting non-string values or nested structures (such as passing a dictionary into creator_id or non-string types into text), allowing malformed shapes to pass initial request checks.
 
+Prompt Injections (2 of 6 bypassed/weakly handled): Because input fields were not strictly validated or isolated at entry, injected structures or unexpected field types were not cleanly blocked before reaching downstream logic.
+
+Flood / Burst Volume (0 of 12 blocked): The route has no rate limiting or burst throttling, so all 12 flood requests passed through unfiltered.
+
+2. Signal One & Signal Two (Feature / Scoring Signals)
+Evasions (5 of 10 got through): Five evasion inputs bypassed detection because text was not normalized before scoring, and surface changes—such as typos, altered phrasing, or word variety shifts—altered the signals away from AI patterns. When a signal rewards word variety or lacks typo normalization, noisy or perturbed text looks less predictable than it actually is.
+
+False Positives on Repeated Words: Repeated words in human text were misread as an AI pattern because the scoring logic lacked repetition handling, inflating AI-leaning signal scores on normal human phrasing.
+
+Signal Disagreement: Typos, formal document phrasing, and word variety pushed the two signals in different directions on the same input, causing them to conflict rather than agree.
+
+3. The Combining Rule
+Conflict & Uncertainty Amplification: When Signal One and Signal Two disagreed (due to typos, formal tone, word variety, or repetition), the combining rule merged conflicting values into midd le-range scores instead of resolving edge cases cleanly.
+
+4. Label Mapping (config.py Thresholds)
+False Positives (5 of 8) & Over-Broad unknown Band: The label mapping thresholds in config.py (0.3 and 0.7) created a wide middle band between human and AI cutoffs. Combined with scores pulled toward the middle by signal disagreement or repetition misreads, most—if not nearly all—labels landed in unknown, making high-confidence human or AI classifications rare and letting 5 of 8 false positives occur.
+
+Core Patterns (Underlying Problems, Not Isolated Bugs)
+Missing boundary & type validation at the route: Allowing arbitrary types (like a dict in creator_id) and lacking rate limits explains the leaks across malformed inputs, request-level malformed cases, prompt injections, and flood tests.
+
+Unnormalized text & uncalibrated signal sensitivity: Typos, word variety, formal tone, and repeated words distort one or both signals and create disagreement between them, driving evasion misses and false positives.
+
+Wide 0.3–0.7 threshold gap in label mapping: Even when signals produce moderate or mixed values, the wide unknown band swallows classifications and prevents high-confidence outputs.
 
 ---
 
 ## The Improvement
 
-**What I changed:**
+**What I changed:** I made the simplest improvement to measure if it will change the results where HUMAN_THRESHOLD = 0.4 and AI_THRESHOLD = 0.6.
 
-**Which diagnosis pointed at it:**
+**Which diagnosis pointed at it:** The lack of AI and human labels were indicators that pointed at the thresholds being too high. Being safe is good but it sacrificed too much of the labels.
 
 ### Attack Run — After
 
 <!-- Same format. `run_attacks.py --label after` -->
 
+| Criterion | Target | Run 1 | Run 2 | Run 3 | Verdict |
+|---|---|---|---|---|---|
+| 1. AI label accuracy | 4 of 5 | 0/5  | 0/5 | 0/5 | MISSED |
+| 2. Human label accuracy | 3 of 5 | 0/5 | 0/5 | 0/5 | MISSED |
+| 3. Endpoints guards | 5 of 5  | 0/6 | 0/6 | 0/6 | MISSED |
+| 4. Uncertain score spread | 3 of 5 | 2/5 | 2/5 | 2/5 | MISSED |
+| 5. Appeal to wrong score | 4 of 5 | 0/5 | 0/5 | 0/5 | MISSED |
 
 
 **Did it help, and how do I know:**
 
 <!-- Widening the unsure band usually fixes one problem and creates another.
      Reporting that trade honestly is worth full credit. -->
-
-
+Changing the threshold didn't help as much as I thought it would—across all three runs, every criterion still came back MISSED (0/5 on AI label accuracy, human label accuracy, and appeal to wrong score; 0/6 on endpoint guards; and a flat 2/5 on uncertain score spread). I know because the pass counts stayed identical from Run 1 through Run 3 and still fell well below every target, which shows the crux of the issue is still the underlying scoring signals and combining logic rather than just threshold cutoffs. Widening or shifting the unsure band also trades off classification certainty for ambiguity, pushing borderline inputs into uncertainty or mislabeling them instead of fixing how features like repetition, typos, and formal tone are scored.
 
 ---
 
@@ -425,14 +535,22 @@ that produced it:
 <!-- For each attack still getting through and each criterion still missed:
      what you'd do, and why you stopped. -->
 
+1. AI label accuracy (0/5 across all runs, target 4 of 5): The scoring signals aren't reliably separating AI-generated patterns from human/edge-case text. I would inspect which signal (model score vs. style score) is under-weighting AI markers and recalibrate feature extraction, stopping here due to time and scope limits for this milestone.
 
+2. Human label accuracy (0/5 across all runs, target 3 of 5): Genuine human writing—especially formal phrasing, careful prose, or repeated words—is being misread by the scoring signals and threshold mapping. I would adjust repetition/style penalties and test across diverse human samples, stopping here for now to focus on documenting the baseline runs.
+
+3. Endpoints guards (0/6 across all runs, target 5 of 5): Input validation is still too permissive on unexpected types, missing fields, and extreme lengths, letting bad payloads reach downstream handlers or trigger errors instead of clean rejections. I would add strict schema, type, and length checks at the route boundary, stopping here to avoid over-complicating the endpoint before verifying the exact guard rules.
+
+4. Uncertain score spread (2/5 across all runs, target 3 of 5): Scores are clustering or landing inconsistently rather than spreading cleanly across the intended uncertainty band. I would examine the combined score distribution before thresholding and tune how the two signals combine, stopping here so I don't chase threshold tweaks without fixing the raw score spread first.
+
+5. Appeal to wrong score (0/5 across all runs, target 4 of 5): The /appeal flow and evaluation routing still aren't recording or returning expected appeal outcomes cleanly across test cases. I would verify content_id lookup, reasoning field extraction, and audit state transitions (under_review) in app.py, stopping here after wiring the basic /appeal route in run_eval.py.
 
 **The trade I'd make if this ran for real:**
 
 <!-- Two sentences. Fewer wrong accusations means more AI text getting through.
      Say which way you'd go and WHO PAYS FOR IT. -->
 
-
+If this ran in production, I would bias toward fewer false accusations (err on the side of letting more AI text through or marking borderline cases uncertain) rather than falsely accusing human writers. The writers whose honest work gets flagged—especially students, non-native speakers, or people writing carefully—pay the price with false accusations, lost trust, and appeal overhead.
 
 <!-- ═════════════════════════════════════════════════════════════════════
 
