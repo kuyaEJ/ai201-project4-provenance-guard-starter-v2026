@@ -118,7 +118,7 @@ These variables are interpreted and combined into an assigned a numeric `style_s
 
 **The rule:** When the two model signals disagree on whether the writing is AI generated or human-made a formula scoped range and formula calculates the score and label that will be given. Both of the scores have equal impact and importance to the final label whether the text is human, uncertain, or AI-generated. 
 
-**The numbers:** The `config.py` values for `WEIGHT_MODEL_SIGNAL` and `WEIGHT_STYLE_SIGNAL` should be 0.5 for both the model and style signal. Additionally, the threshold numbers for score_to_label are 0.3 to 0.7 for uncertain to encourage greater accuracy and leniency human-written work as human-written work is easier to get a lower score for if the text content is simple and basic versus using complex structure and vocabulary which leads towards an AI-generated score and label.  Below are the numbers in a readable list.
+**The numbers:** The weighted `config.py` values for `WEIGHT_MODEL_SIGNAL` and `WEIGHT_STYLE_SIGNAL` is 0.5. Additionally, the threshold numbers for score_to_label have the uncertain range from 0.3 to 0.7 with 0.5 as the midpoint threshhold. This was chosen to encourage greater accuracy and leniency since human-written work is easier to get a lower score for if the text content is simple and basic versus using complex structure and vocabulary which leads towards an AI-generated score and label. Below are the numbers in a readable list.
 
 - Human: 0.0 - 0.3
 - Uncertain: 0.3 - 0.7
@@ -144,15 +144,16 @@ Model signal says a text is AI with 0.9 score and style signal says it is human 
 
 | Label | Score range | The exact text a reader sees |
 |---|---|---|
-| high-confidence human |  |  |
-| unsure |  |  |
-| high-confidence AI |  |  |
+| high-confidence human | 0.0 - 0.3 |  |
+| unsure | 0.3 - 0.7 |  |
+| high-confidence AI | 0.7 - 0. |  |
 
 **Why I worded the "unsure" one this way:**
 <!-- It's the hardest of the three. It has to admit uncertainty without
      sounding like an accusation, because the person reading it may well have
      written every word themselves. -->
 
+I wored unsure this way because I wanted to prevent edge cases where a label caused a AI accusation. I want the disagreement to be measured as uncertainty like what happened in my Ramen / Naruto (Human) split case (0.7312 vs 0.3710 → 0.5511). It would've leaned towards AI but thanks to the unsure score range I prevented the split disagreement from making a false accusation at the cost of having frequent confident AI or human labels.
 
 
 ---

@@ -44,12 +44,17 @@ def words(text: str) -> list[str]:
     """Split into lowercase words, punctuation stripped. Given to you."""
     return re.findall(r"[a-z0-9']+", text.lower())
 
+def punc(text: str) -> list[str]:
+    """Split into punctuation symbols"""
+    import string
+    return re.findall(f"[{re.escape(string.punctuation)}]", text)
+
 
 # ── The three measures — YOU BUILD THESE ─────────────────────────────────────
 
 def sentence_length_spread(text: str) -> float:
     """
-    How much sentence length varies. ← TODO
+    How much sentence length varies.
 
     Returns:
         A float. Decide yourself what scale it's on and which direction means
@@ -64,13 +69,25 @@ def sentence_length_spread(text: str) -> float:
     `stdev` raises on fewer than two values. Decide what that should return
     before the attack set decides for you.
     """
-    # TODO: replace this
-    return 0.0
+    # Higher = more varied (more human). Clamped to [0, 1].
+    split_sentences = sentences(text)
+    if len(split_sentences) < 2: 
+        return 0.0
+
+    # Measuring in words rather than characters
+    slength = [len(s) for s in split_sentences]
+    mean_len = statistics.mean(slength)
+
+    if mean_len == 0:
+        return 0.0
+    
+    cv = statistics.stdev(slength) / mean_len
+    return min(cv, 1.0) # Cap at 1.0 so extreme outliers stay on a 0-1 scale
 
 
 def type_token_ratio(text: str) -> float:
     """
-    Unique words over total words. ← TODO
+    Unique words over total words.
 
     Returns:
         A float between 0 and 1. Higher means more varied vocabulary.
@@ -80,13 +97,19 @@ def type_token_ratio(text: str) -> float:
     directly comparable on it, and if your test inputs vary a lot in length,
     that alone can look like a signal.
     """
-    # TODO: replace this
-    return 0.0
+    # Higher = more unique vocabulary (more human). Naturally 0 to 1.
+    list_words = words(text)
+    total_words = len(list_words)
+    if total_words == 0:
+        return 0.0
+    
+     # set removes duplicate words
+    return  len(set(list_words))/total_words
 
 
 def punctuation_density(text: str) -> float:
     """
-    How much punctuation, relative to length. ← TODO
+    How much punctuation, relative to length.
 
     Returns:
         A float. Whether you count all punctuation or only some kinds — commas,
@@ -94,15 +117,22 @@ def punctuation_density(text: str) -> float:
         more interesting than full stops, because they vary more between
         writers.
     """
-    # TODO: replace this
-    return 0.0
+    # Punctuation per word, scaled to.
+    # Note: Typical prose has ~0.10 to 0.25 punctuation marks per word.
+    # Multiplying by 3.0 maps ~0.33 punct/word to 1.0 so it scales comparably.
+    word_count = len(words(text))
+    if word_count == 0:
+        return 0.0
+    
+    density = len(punc(text))/word_count
+    return min(density * 3.0, 1.0)
 
 
 # ── Combining them ───────────────────────────────────────────────────────────
 
 def style_signal(text: str) -> float:
     """
-    The style signal as a 0–1 score. **Higher means more likely AI.** ← TODO
+    The style signal as a 0–1 score. **Higher means more likely AI.**
 
     Combine your three measures into one number. Same direction as
     `detector.model_signal`, so that `scoring.combine_signals` can treat them
@@ -121,9 +151,21 @@ def style_signal(text: str) -> float:
     clearly human, plain conventional human writing, lightly-edited AI — before
     you trust it. Plain and ordinary, not formal: formal prose reads as *human*
     to signal one, and it is plain writing that gets accused.
-    """
-    # TODO: replace this
-    return 0.5
+    """    
+    # 0–1 score where HIGHER means more likely AI.
+    # 1. Flip spread: low spread (uniform sentences) -> high AI score
+    ai_uniformity = 1.0 - sentence_length_spread(text)
+
+    # 2. Flip TTR: lower vocabulary diversity -> higher AI score
+    ai_repetition = 1.0 - type_token_ratio(text)
+
+    # 3. Keep density forward: higher punctuation density -> higher AI score
+    ai_punct = punctuation_density(text)
+
+    # Weights sum to 1.0; final value is guaranteed between 0.0 and 1.0
+    score = (ai_uniformity * 0.45) + (ai_repetition * 0.30) + (ai_punct * 0.25)
+    return max(0.0, min(score, 1.0))
+
 
 
 if __name__ == "__main__":

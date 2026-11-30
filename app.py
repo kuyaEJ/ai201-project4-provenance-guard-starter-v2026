@@ -204,8 +204,10 @@ def submit():
     text = payload.get("text", "empty text")
     creator_id = payload.get("creator_id", "unknown")
     # Step 3 - one real signal that we first tested from the terminal
-    import detector
+    import detector, stylometry, scoring
     model_score = detector.model_signal(text=text)
+    style_score = stylometry.style_signal(text=text)
+    combined_score = scoring.combine_signals(text=text)
 
     # Step 2 - JSON goes in: pull text and creator_id out of the body
     if not isinstance(text, str) or not text.strip():
@@ -218,6 +220,8 @@ def submit():
         creator_id=creator_id,
         guess="not built yet",
         model_score=model_score,
+        style_score=style_score,
+        combined_score=combined_score,
         status="decided",
     )
 
@@ -229,7 +233,7 @@ def submit():
         "guess": "",
         "label": "not built yet",
         "model_score": model_score,
-        "style_score": None,
+        "style_score": style_score,
         "text_length": len(payload.get("text", "Couldn't get length")),
     }), 200
 
@@ -280,8 +284,7 @@ def get_log():
     entries = audit.read_entries(limit=limit)
     return jsonify({"count": len(entries), "entries": entries})
 
-# TODO: README shows request and response it returns
-# Stretch Feature for content endpoint
+
 @app.get('/content/<id>')
 @app.get('/content', strict_slashes = False)
 def content(id=None):
@@ -301,6 +304,7 @@ def content(id=None):
         "content": filtered_data[0].get('text'),
         "data": filtered_data[0],
     }), 200
+
 
 
 def main():
